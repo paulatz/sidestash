@@ -219,4 +219,4 @@ cd package && zip -r ../sidestash-0.4.1.kwinscript metadata.json contents
 
 ## License
 
-GPL-2.0-or-later.
+MIT.
