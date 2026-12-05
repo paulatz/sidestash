@@ -17,6 +17,8 @@ Developed for KWin 6.8.3 on Wayland.
 └────────┴──────────────────────────────┴────────┘
 ```
 
+![The script in action](https://github.com/paulatz/sidestash/blob/28737e22e7a84ba864a1db66c0452bcd62f0a873/Screencast_20261205_173659.webm)
+
 ## Features
 
 ### Window actions
