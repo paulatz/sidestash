@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>SideStashConfig</class>
+ <widget class="QWidget" name="SideStashConfig">
+  <layout class="QFormLayout" name="formLayout">
+   <item row="0" column="1"><widget class="QCheckBox" name="kcfg_LeftEnabled"><property name="text"><string>Enable the left side zone</string></property><property name="checked"><bool>true</bool></property></widget></item>
+   <item row="1" column="1"><widget class="QCheckBox" name="kcfg_RightEnabled"><property name="text"><string>Enable the right side zone</string></property><property name="checked"><bool>true</bool></property></widget></item>
+   <item row="2" column="1"><widget class="QCheckBox" name="kcfg_ConfineMaximized"><property name="text"><string>Maximize windows to the center zone only</string></property><property name="checked"><bool>true</bool></property></widget></item>
+   <item row="3" column="1"><widget class="QCheckBox" name="kcfg_PersistentMiniatures"><property name="text"><string>Persistent miniatures (click shows or minimizes the window)</string></property><property name="checked"><bool>false</bool></property></widget></item>
+   <item row="4" column="0"><widget class="QLabel" name="labelLeftPercent"><property name="text"><string>Left zone width:</string></property></widget></item>
+   <item row="4" column="1"><widget class="QSpinBox" name="kcfg_LeftPercent"><property name="suffix"><string> %</string></property><property name="minimum"><number>0</number></property><property name="maximum"><number>45</number></property></widget></item>
+   <item row="5" column="0"><widget class="QLabel" name="labelRightPercent"><property name="text"><string>Right zone width:</string></property></widget></item>
+   <item row="5" column="1"><widget class="QSpinBox" name="kcfg_RightPercent"><property name="suffix"><string> %</string></property><property name="minimum"><number>0</number></property><property name="maximum"><number>45</number></property></widget></item>
+   <item row="6" column="0"><widget class="QLabel" name="labelSnapDistance"><property name="text"><string>Tiling distance around the center borders:</string></property></widget></item>
+   <item row="6" column="1"><widget class="QSpinBox" name="kcfg_SnapDistance"><property name="suffix"><string> px</string></property><property name="minimum"><number>4</number></property><property name="maximum"><number>200</number></property></widget></item>
+   <item row="7" column="0"><widget class="QLabel" name="labelEdgeDistance"><property name="text"><string>Stash distance from the screen edge:</string></property></widget></item>
+   <item row="7" column="1"><widget class="QSpinBox" name="kcfg_EdgeDistance"><property name="suffix"><string> px</string></property><property name="minimum"><number>1</number></property><property name="maximum"><number>300</number></property></widget></item>
+   <item row="8" column="0"><widget class="QLabel" name="labelCornerPercent"><property name="text"><string>Quarter-tile corner height:</string></property></widget></item>
+   <item row="8" column="1"><widget class="QSpinBox" name="kcfg_CornerPercent"><property name="suffix"><string> %</string></property><property name="minimum"><number>0</number></property><property name="maximum"><number>50</number></property></widget></item>
+   <item row="9" column="1"><widget class="QCheckBox" name="kcfg_TopMaximize"><property name="text"><string>Maximize when dropped at the top of the center zone</string></property></widget></item>
+   <item row="10" column="1"><widget class="QCheckBox" name="kcfg_StashAnywhere"><property name="text"><string>Stash when dropped anywhere in a side zone</string></property></widget></item>
+   <item row="11" column="0"><widget class="QLabel" name="labelDisabledScreens"><property name="text"><string>Turn off on these screens:</string></property></widget></item>
+   <item row="11" column="1"><widget class="QLineEdit" name="kcfg_DisabledScreens"><property name="placeholderText"><string>e.g. HDMI-A-1, DP-2 (empty: on everywhere)</string></property></widget></item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
