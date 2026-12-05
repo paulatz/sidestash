@@ -80,7 +80,7 @@ tick SideStash and click **Apply**.
 
 ### 2. Turn off KWin's edge tiling
 
-KWin's own edge tiling competes with SideStash:
+KWin's own edge tiling competes with SideStash, you may want to disable it with:
 
 ```sh
 kwriteconfig6 --file kwinrc --group Windows --key ElectricBorderTiling false
@@ -88,6 +88,7 @@ kwriteconfig6 --file kwinrc --group Windows --key ElectricBorderMaximize false
 ```
 
 These settings are global, so they also apply to screens and edges where SideStash is off.
+To keep tiling on a side with sidestash active, set the width of the stash to 0%.
 
 ### 3. Reload KWin's configuration
 
