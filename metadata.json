@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Description": "Side zones that hold windows as live miniatures",
+        "EnabledByDefault": false,
+        "Icon": "preferences-system-windows",
+        "Id": "sidestash",
+        "License": "GPL-2.0-or-later",
+        "Name": "SideStash",
+        "Version": "0.4.1"
+    },
+    "X-KDE-ConfigModule": "kwin/effects/configs/kcm_kwin4_genericscripted",
+    "X-Plasma-API": "declarativescript",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

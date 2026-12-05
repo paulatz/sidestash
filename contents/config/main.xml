@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0">
+    <kcfgfile name=""/>
+    <group name="">
+        <entry name="LeftPercent" type="Int">
+            <default>15</default>
+            <min>0</min>
+            <max>45</max>
+        </entry>
+        <entry name="RightPercent" type="Int">
+            <default>15</default>
+            <min>0</min>
+            <max>45</max>
+        </entry>
+        <entry name="SnapDistance" type="Int">
+            <default>24</default>
+            <min>4</min>
+            <max>200</max>
+        </entry>
+        <entry name="EdgeDistance" type="Int">
+            <default>24</default>
+            <min>1</min>
+            <max>300</max>
+        </entry>
+        <entry name="CornerPercent" type="Int">
+            <default>20</default>
+            <min>0</min>
+            <max>50</max>
+        </entry>
+        <entry name="TopMaximize" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="StashAnywhere" type="Bool">
+            <default>false</default>
+        </entry>
+        <entry name="DisabledScreens" type="String">
+            <default></default>
+        </entry>
+        <entry name="LeftEnabled" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="RightEnabled" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="ConfineMaximized" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="PersistentMiniatures" type="Bool">
+            <default>false</default>
+        </entry>
+    </group>
+</kcfg>
