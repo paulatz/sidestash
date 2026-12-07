@@ -31,7 +31,7 @@
             <default>true</default>
         </entry>
         <entry name="StashAnywhere" type="Bool">
-            <default>false</default>
+            <default>true</default>
         </entry>
         <entry name="DisabledScreens" type="String">
             <default></default>
