@@ -315,6 +315,24 @@ Item {
         }
     }
 
+    // Rescale the miniature when its window is resized while shown.
+    function syncMiniatureSize(window) {
+        if (window.minimized || window.deleted) {
+            return;
+        }
+        const index = miniatureIndex(window);
+        if (index < 0) {
+            return;
+        }
+        const g = window.frameGeometry;
+        const mini = miniatureObjects.objectAt(index);
+        if (g.width > 0 && g.height > 0
+                && (mini.sourceWidth !== g.width || mini.sourceHeight !== g.height)) {
+            mini.sourceWidth = g.width;
+            mini.sourceHeight = g.height;
+        }
+    }
+
     function removeMiniature(window) {
         const index = miniatureIndex(window);
         if (index >= 0) {
@@ -486,7 +504,10 @@ Item {
                     const window = entry.win;
                     Qt.callLater(() => root.confineMaximized(window, mode));
                 }
-                function onFrameGeometryChanged() { root.checkGeometry(entry.win); }
+                function onFrameGeometryChanged() {
+                    root.checkGeometry(entry.win);
+                    root.syncMiniatureSize(entry.win);
+                }
                 function onMinimizedChanged() { root.minimizedChanged(entry.win); }
                 function onDesktopsChanged() { root.revision++; }
                 function onActivitiesChanged() { root.revision++; }
@@ -554,7 +575,7 @@ Item {
         for (let i = 0; i < screens.length; ++i) {
             names.push(screens[i].name);
         }
-        console.warn("sidestash 0.4.1 loaded; screens: " + names.join(", ")
+        console.warn("sidestash 0.4.2 loaded; screens: " + names.join(", ")
                      + "; turned off on: " + (KWin.readConfig("DisabledScreens", "") || "none"));
 
         const windows = KWinComponents.Workspace.stackingOrder;

@@ -7,7 +7,7 @@
         "Id": "sidestash",
         "License": "MIT",
         "Name": "SideStash",
-        "Version": "0.4.1"
+        "Version": "0.4.2"
     },
     "X-KDE-ConfigModule": "kwin/effects/configs/kcm_kwin4_genericscripted",
     "X-Plasma-API": "declarativescript",
