@@ -267,23 +267,23 @@ Item {
     // Returns false if refused, e.g. by a window rule.
     function minimizeSilently(window) {
         // Never record the opacity of a window that is already faded out.
-        if (!fading.some(fade => fade.window === window)) {
-            fading.push({ window: window, opacity: window.opacity, ticks: 0 });
-        }
-        const index = miniatureIndex(window);
-        if (index >= 0) {
-            miniatureObjects.objectAt(index).thumbnailReady = false;
-        }
-        window.opacity = 0;
+//        if (!fading.some(fade => fade.window === window)) {
+//            fading.push({ window: window, opacity: window.opacity, ticks: 0 });
+//        }
+//        const index = miniatureIndex(window);
+//        if (index >= 0) {
+//            miniatureObjects.objectAt(index).thumbnailReady = false;
+//        }
+//        window.opacity = 0;
         window.minimized = true;
         if (!window.minimized) {
-            finishFade(window);
+//            finishFade(window);
             return false;
         }
-        fadeTimer.start();
+//        fadeTimer.start();
         return true;
     }
-
+    
     function miniatureIndex(window) {
         for (let i = 0; i < miniatures.count; ++i) {
             if (miniatures.get(i).win === window) {
@@ -344,8 +344,8 @@ Item {
         if (window.deleted) {
             return;
         }
-        if (!flag("PersistentMiniatures", false) || window.minimized) {
-            restore(window);
+        if (window.minimized || KWinComponents.Workspace.activeWindow !== window) {
+            restore(window); // also activates a window that is shown but not active
         } else if (window.minimizable) {
             minimizeSilently(window);
         }
