@@ -21,7 +21,6 @@ Window {
     property real sourceHeight: 1
     // Live position while being dragged.
     property var dragRect: null
-    property bool thumbnailReady: false
     // Still image shown while the window changes state (grab result, or null).
     property var snapshot: null
 
@@ -60,11 +59,10 @@ Window {
         return host.shouldShow(win, outputName);
     }
 
-    // Created only once the window is opaque again, or it would be captured blank.
     Loader {
         id: thumbnail
         anchors.fill: parent
-        active: mini.thumbnailReady && mini.visible
+        active: mini.visible
         sourceComponent: KWinComponents.WindowThumbnail {
             client: mini.win
         }
@@ -80,13 +78,7 @@ Window {
     Timer {
         id: unfreeze
         interval: 400
-        onTriggered: {
-            if (mini.thumbnailReady) {
-                mini.snapshot = null;
-            } else {
-                restart(); // still waiting for the minimize animation
-            }
-        }
+        onTriggered: mini.snapshot = null
     }
 
     Kirigami.Icon {

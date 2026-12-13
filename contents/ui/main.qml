@@ -11,7 +11,6 @@ Item {
     property var drags: ({})      // interactive move in progress
     property var tiled: ({})      // size to give back when a tiled window is dragged away
     property var stashed: ({})    // data needed to restore a stashed window
-    property var fading: []       // windows made transparent while minimizing
     property bool outlineShown: false
 
     // ---- configuration (read on each use, so changes apply immediately) ----
@@ -244,7 +243,7 @@ Item {
         const width = g.width;
         const height = g.height;
         stashed[id] = { start: drag.start, wasMaximized: drag.wasMaximized, outputName: target.output.name };
-        if (!minimizeSilently(window)) {
+        if (!minimize(window)) {
             delete stashed[id];
             return;
         }
@@ -263,27 +262,12 @@ Item {
         revision++;
     }
 
-    // Minimize while transparent, so no minimize animation is visible.
     // Returns false if refused, e.g. by a window rule.
-    function minimizeSilently(window) {
-        // Never record the opacity of a window that is already faded out.
-//        if (!fading.some(fade => fade.window === window)) {
-//            fading.push({ window: window, opacity: window.opacity, ticks: 0 });
-//        }
-//        const index = miniatureIndex(window);
-//        if (index >= 0) {
-//            miniatureObjects.objectAt(index).thumbnailReady = false;
-//        }
-//        window.opacity = 0;
+    function minimize(window) {
         window.minimized = true;
-        if (!window.minimized) {
-//            finishFade(window);
-            return false;
-        }
-//        fadeTimer.start();
-        return true;
+        return window.minimized;
     }
-    
+
     function miniatureIndex(window) {
         for (let i = 0; i < miniatures.count; ++i) {
             if (miniatures.get(i).win === window) {
@@ -291,21 +275,6 @@ Item {
             }
         }
         return -1;
-    }
-
-    function finishFade(window) {
-        for (let i = fading.length - 1; i >= 0; --i) {
-            if (fading[i].window === window) {
-                if (!window.deleted) {
-                    window.opacity = fading[i].opacity;
-                }
-                fading.splice(i, 1);
-            }
-        }
-        const index = miniatureIndex(window);
-        if (index >= 0) {
-            miniatureObjects.objectAt(index).thumbnailReady = true;
-        }
     }
 
     function restore(window) {
@@ -347,7 +316,7 @@ Item {
         if (window.minimized || KWinComponents.Workspace.activeWindow !== window) {
             restore(window); // also activates a window that is shown but not active
         } else if (window.minimizable) {
-            minimizeSilently(window);
+            minimize(window);
         }
     }
 
@@ -397,7 +366,6 @@ Item {
             return;
         }
         // Restored by a click, a drag out of the side zones, the task bar or Alt+Tab.
-        finishFade(window);
         const g = info ? restoreRect(window) : null;
         delete stashed[id];
         if (!flag("PersistentMiniatures", false)) {
@@ -413,7 +381,6 @@ Item {
 
     function forget(window) {
         const id = String(window.internalId);
-        finishFade(window);
         const index = miniatureIndex(window);
         if (index >= 0) {
             miniatures.remove(index);
@@ -524,27 +491,6 @@ Item {
         }
     }
 
-    // Gives windows their opacity back once the minimize animation is over.
-    Timer {
-        id: fadeTimer
-        interval: 50
-        repeat: true
-        onTriggered: {
-            const ws = KWinComponents.Workspace;
-            const animating = ws.isEffectActive("squash") || ws.isEffectActive("magiclamp");
-            for (let i = root.fading.length - 1; i >= 0; --i) {
-                const fade = root.fading[i];
-                fade.ticks++;
-                if ((fade.ticks >= 2 && !animating) || fade.ticks >= 40) {
-                    root.finishFade(fade.window);
-                }
-            }
-            if (root.fading.length === 0) {
-                stop();
-            }
-        }
-    }
-
     Connections {
         target: KWinComponents.Workspace
 
@@ -585,12 +531,7 @@ Item {
     }
 
     Component.onDestruction: {
-        // Never leave a window invisible. Stashed windows stay in the task bar.
-        for (const fade of fading) {
-            if (!fade.window.deleted) {
-                fade.window.opacity = fade.opacity;
-            }
-        }
+        // Stashed windows stay in the task bar.
         hideOutline();
     }
 }
